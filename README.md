@@ -36,7 +36,7 @@ werbung.html           Produkt- und Preisseite
 sw.js                  Service Worker für den Offline-Betrieb
 manifest.webmanifest   Web-App-Manifest
 icon-*.png             App-Symbole
-Dienstplan-Waechter.html   ältere Einzeldatei-Fassung (Stand 04.11.2026)
+Dienstplan-Waechter.html   Weiterleitung von der früheren Adresse auf die App
 .github/               automatische Prüfung
 ```
 
