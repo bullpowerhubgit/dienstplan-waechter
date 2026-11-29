@@ -2,6 +2,8 @@
 
 Dienstplan-Prüfer für die Pflege: Schichten planen, gegen Arbeitszeitregeln prüfen und bei Krankmeldung passende Einspringer finden. Läuft vollständig im Browser, ohne Server und ohne Datenbank.
 
+> **English summary:** A staff rota checker for nursing services. It validates shift plans against German working-time law (rest periods under § 5 ArbZG), staffing minimums and qualifications, and suggests who can cover a sick call. Runs entirely in the browser as an offline-capable PWA, no backend. The rule engine is covered by 36 automated tests.
+
 **Live:** [App öffnen](https://bullpowerhubgit.github.io/dienstplan-waechter/) · [Produktseite](https://bullpowerhubgit.github.io/dienstplan-waechter/werbung.html)
 
 > Testversion. Das Tool ist eine Planungshilfe und keine Rechtsberatung. Es besetzt keine Dienste von selbst und blockiert nichts – die Entscheidung trifft immer ein Mensch.
@@ -26,7 +28,7 @@ Dienstplan-Prüfer für die Pflege: Schichten planen, gegen Arbeitszeitregeln pr
 | Datenhaltung | `localStorage` im Browser des Nutzers |
 | Offline | Service Worker (`sw.js`) und Web-App-Manifest |
 | Hosting | GitHub Pages |
-| Qualitätssicherung | Prüfskript für HTML-Struktur, lokale Verweise und Skript-Syntax, auch als GitHub-Actions-Workflow |
+| Qualitätssicherung | 36 automatische Tests der Prüflogik, dazu ein Prüfskript für HTML-Struktur, Verweise und Skript-Syntax |
 
 ## Aufbau
 
@@ -37,6 +39,7 @@ sw.js                  Service Worker für den Offline-Betrieb
 manifest.webmanifest   Web-App-Manifest
 icon-*.png             App-Symbole
 Dienstplan-Waechter.html   Weiterleitung von der früheren Adresse auf die App
+tests/                 Tests der Prüflogik (Ruhezeit, Regeln, Einspringer, Feiertage)
 .github/               automatische Prüfung
 ```
 
@@ -50,13 +53,26 @@ python3 -m http.server 8000
 
 Danach <http://localhost:8000> öffnen. Ein lokaler Webserver ist nötig, weil Service Worker nicht über `file://` laufen.
 
-## Prüfen
+## Tests
 
 ```bash
-python3 .github/scripts/check_pages.py
+npm test
 ```
 
-Benötigt Python 3.9+ und Node.js. Dieselbe Prüfung lässt sich als Workflow „Prüfung" über GitHub Actions starten.
+36 Tests für die Prüflogik, ohne Abhängigkeiten (eingebauter Test-Runner von Node 20+). Die Tests laden die Engine unverändert aus `index.html` und prüfen damit genau den Code, der im Browser läuft:
+
+- **Ruhezeit nach § 5 ArbZG:** Spät auf Früh, Nachtdienst über Mitternacht, Monatswechsel, genau 11 Stunden, Pflege-Ausnahme mit und ohne Ausgleich
+- **Weitere Regeln:** Urlaub und Wunschfrei, Qualifikation, Soll-Stunden und Minijob-Deckel, Nacht-Fairness, Höchstarbeitszeit, Dienste und Nächte in Folge, Mindestbesetzung, Urlaubskonto
+- **Einspringer-Finder:** Ablehnung mit Begründung, Ruhezeit vor und nach dem Einsatz, Reihenfolge der Vorschläge, Plan bleibt bei der Probe unverändert
+- **Feiertage 2026:** bewegliche und länderspezifische Tage
+
+Zusätzlich prüft ein Skript HTML-Struktur, lokale Verweise und Skript-Syntax:
+
+```bash
+npm run check
+```
+
+Benötigt Python 3.9+ und Node.js. Beides lässt sich als Workflow „Prüfung" über GitHub Actions starten.
 
 ## Datenschutz
 
