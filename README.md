@@ -35,6 +35,9 @@ Dienstplan-Prüfer für die Pflege: Schichten planen, gegen Arbeitszeitregeln pr
 ```
 index.html             Die Anwendung (Oberfläche, Prüflogik, Übersetzungen)
 werbung.html           Produkt- und Preisseite
+impressum.html         Impressum
+datenschutz.html       Datenschutzhinweise
+fonts/                 Schriften der Produktseite (lokal, SIL Open Font License)
 sw.js                  Service Worker für den Offline-Betrieb
 manifest.webmanifest   Web-App-Manifest
 icon-*.png             App-Symbole
@@ -76,7 +79,7 @@ Benötigt Python 3.9+ und Node.js. Beides lässt sich als Workflow „Prüfung" 
 
 ## Datenschutz
 
-Plan-Daten (Namen, Dienste, Wünsche) bleiben im Browser des Geräts und werden nicht übertragen. Zur Reichweitenmessung zählt [GoatCounter](https://www.goatcounter.com/) ohne Cookies Seitenaufrufe und einzelne Klicks wie „Prüfen" oder „Drucken". Die Produktseite lädt zusätzlich Schriften von Google Fonts.
+Plan-Daten (Namen, Dienste, Wünsche) bleiben im Browser des Geräts und werden nicht übertragen. Zur Reichweitenmessung zählt [GoatCounter](https://www.goatcounter.com/) ohne Cookies Seitenaufrufe und einzelne Klicks wie „Prüfen" oder „Drucken". Schriften liegen lokal im Repo, es gibt keine Verbindung zu Google Fonts. Einzelheiten stehen in den [Datenschutzhinweisen](https://bullpowerhubgit.github.io/dienstplan-waechter/datenschutz.html).
 
 ## Kontakt
 
