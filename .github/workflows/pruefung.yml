@@ -1,0 +1,24 @@
+name: Prüfung
+
+# Start von Hand über den Reiter „Actions". Für die automatische Prüfung bei jedem
+# Push die beiden Zeilen darunter um  push:  und  pull_request:  ergänzen.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seiten:
+    name: HTML und Skripte
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Seiten prüfen
+        run: python3 .github/scripts/check_pages.py
