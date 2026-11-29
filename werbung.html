@@ -6,8 +6,13 @@
 <title>Dienstplan-Wächter</title>
 <meta name="description" content="Dienstplan-Wächter von AIITEC: Pflege-Dienstpläne planen und prüfen – Ruhezeiten nach § 5 ArbZG, Fairness, Einspringer-Finder. Läuft im Browser, Plan-Daten bleiben auf dem Gerät.">
 <link rel="icon" href="./icon-192.png" type="image/png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
+  /* Schriften liegen lokal im Ordner fonts/ – keine Verbindung zu Google Fonts */
+  @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:700;font-display:swap;src:url("./fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2")}
+  @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:800;font-display:swap;src:url("./fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2")}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url("./fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2")}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:500;font-display:swap;src:url("./fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2")}
+  @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url("./fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2")}
   /* Layout: dunkle, einspaltige Verkaufsseite; eine animierte Plan-Vorschau als Held */
   :root{
     --bg:#0a1018; --panel:#111c2b; --panel2:#0e1826; --line:#23344a;
@@ -103,7 +108,7 @@
         <a class="btn btn-ghost" href="#preis">Preise ansehen</a>
       </div>
       <div class="trustline">
-        <span>🔒 <b>Offline</b> – keine Daten verlassen das Gerät</span>
+        <span>🔒 <b>Offline nutzbar</b> – deine Plan-Daten bleiben auf dem Gerät</span>
         <span>👩‍⚕️ Von einer echten <b>Teamleiterin</b> getestet</span>
       </div>
     </div>
@@ -173,6 +178,7 @@
       <span>🌐 bullpowerhubgit.github.io/dienstplan-waechter</span>
     </div>
     <div style="margin-top:10px;font-size:12px;opacity:.8">Hilfe &amp; Fairness, kein Rechtsgutachten · Kleinunternehmer gem. §19 UStG · Uttinger Str. 3, 86923 Finning</div>
+    <div style="margin-top:10px;font-size:14px"><a href="./impressum.html" style="color:inherit">Impressum</a> · <a href="./datenschutz.html" style="color:inherit">Datenschutz</a></div>
   </div>
 
 </div>
