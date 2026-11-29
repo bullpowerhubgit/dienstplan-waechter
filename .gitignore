@@ -1,0 +1,10 @@
+# Betriebssystem / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Lokale Hilfsdateien
+node_modules/
+__pycache__/
+*.log
