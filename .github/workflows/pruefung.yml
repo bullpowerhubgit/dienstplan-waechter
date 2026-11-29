@@ -22,3 +22,5 @@ jobs:
           node-version: "22"
       - name: Seiten prüfen
         run: python3 .github/scripts/check_pages.py
+      - name: Prüflogik testen
+        run: npm test
