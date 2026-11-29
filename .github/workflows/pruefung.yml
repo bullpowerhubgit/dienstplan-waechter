@@ -1,8 +1,9 @@
 name: Prüfung
 
+# Start von Hand über den Reiter „Actions". Für die automatische Prüfung bei jedem
+# Push die beiden Zeilen darunter um  push:  und  pull_request:  ergänzen.
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

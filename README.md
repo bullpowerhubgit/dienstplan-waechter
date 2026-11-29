@@ -26,7 +26,7 @@ Dienstplan-Prüfer für die Pflege: Schichten planen, gegen Arbeitszeitregeln pr
 | Datenhaltung | `localStorage` im Browser des Nutzers |
 | Offline | Service Worker (`sw.js`) und Web-App-Manifest |
 | Hosting | GitHub Pages |
-| Qualitätssicherung | GitHub Actions: HTML-Struktur, lokale Verweise und Skript-Syntax bei jedem Push |
+| Qualitätssicherung | Prüfskript für HTML-Struktur, lokale Verweise und Skript-Syntax, auch als GitHub-Actions-Workflow |
 
 ## Aufbau
 
@@ -56,7 +56,7 @@ Danach <http://localhost:8000> öffnen. Ein lokaler Webserver ist nötig, weil S
 python3 .github/scripts/check_pages.py
 ```
 
-Benötigt Python 3.9+ und Node.js. Dieselbe Prüfung läuft automatisch bei jedem Push.
+Benötigt Python 3.9+ und Node.js. Dieselbe Prüfung lässt sich als Workflow „Prüfung" über GitHub Actions starten.
 
 ## Datenschutz
 
