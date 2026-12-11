@@ -14,7 +14,8 @@ Dienstplan-Prüfer für die Pflege: Schichten planen, gegen Arbeitszeitregeln pr
 - **Fairness:** Verteilung von Nacht- und Wochenenddiensten, Wunschfrei und Urlaub
 - **Einspringer-Finder:** zeigt bei Krankmeldung, wer ohne Ruhezeit-, Qualifikations- oder Wunschfrei-Konflikt übernehmen kann
 - **Automatisch vervollständigen:** füllt leere Pflichtdienste mit passenden, verfügbaren Personen als Vorschlag
-- **Stunden- und Urlaubskonto:** Soll/Ist, Übertrag, Resturlaub
+- **Mehrere Teams und Dienstpläne gleichzeitig:** beliebig viele Pläne (z. B. je Patient, Station oder Team), alle untereinander sichtbar und direkt bearbeitbar. Arbeitet dieselbe Person (gleicher Name) in mehreren Plänen, wird planübergreifend geprüft: Überschneidung, Ruhezeit, Urlaub/Krank, mehr als 60 h pro Woche. Auto-Plan und Einspringer-Finder halten das ein. Alle Pläne lassen sich in einer Datei sichern und laden
+- **Stunden- und Urlaubskonto:** Soll/Ist, Übertrag, Resturlaub; jeder Urlaubstag zählt 8 h aufs Ist
 - **Feiertage** je Bundesland, 19 vordefinierte Pflege-Dienstarten, optionale Planung je Patient (1:1-Versorgung)
 - **Ausgabe:** Druckansicht im Querformat, CSV-Export, Sicherungsdatei zum Speichern und Laden
 - **Sprachen:** Deutsch, Serbisch, Ungarisch
