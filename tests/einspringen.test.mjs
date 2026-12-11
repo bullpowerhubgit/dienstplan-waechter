@@ -37,7 +37,7 @@ test('Fehlende Qualifikation schließt aus', () => {
   const team = [person('a', 'Anna'), person('b', 'Ben', { qualifikationen: ['examiniert'] })];
   const r = engine({ team }).call('werKannEinspringen', tag(10), 'X', false);
   assert.deepEqual(namen(r), ['Ben']);
-  assert.match(grund(r, 'Anna'), /Qualifikation „examiniert" fehlt/);
+  assert.match(grund(r, 'Anna'), /Qualifikation „examiniert“ fehlt/);
 });
 
 test('Wunschfrei schützt, außer im ausdrücklichen Notfall-Modus', () => {

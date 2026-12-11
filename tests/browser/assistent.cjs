@@ -38,8 +38,8 @@ const U = process.argv[2] || 'http://127.0.0.1:8792/index.html';
   const ja = p.locator('#modal.offen button', { hasText: /neu verteilen|Ja/ }); if (await ja.count()) { await ja.first().click(); await p.waitForTimeout(500); }
   ok(await offen() === 0 && await dienste() > 0, 'Nach Wechsel auf 3-Schicht: Auto-Plan füllt alles (' + await dienste() + ' Dienste, offen ' + await offen() + ')');
   await p.evaluate(() => modalSchliessen());
-  // IHM-Vorlage aus dem Assistenten
-  await p.click('.intro button:has-text("Einrichtungs-Assistent")'); await p.click('#modal.offen button:has-text("IHM-Dienste")'); await p.click('#modal.offen button:has-text("Ja, überschreiben")'); await p.waitForTimeout(200);
+  // Intensivpflege-Vorlage aus dem Assistenten
+  await p.click('.intro button:has-text("Einrichtungs-Assistent")'); await p.click('#modal.offen button:has-text("Intensivpflege-Dienste")'); await p.click('#modal.offen button:has-text("Ja, überschreiben")'); await p.waitForTimeout(200);
   ok(await p.locator('#modal.offen h3', { hasText: 'Einrichtungs-Assistent' }).count() === 1 && (await status()).includes('Pflege-Vorlage'), 'IHM-Vorlage: zurück im Assistenten mit Status');
   ok(!f.length, 'keine Fehler / keine Browser-Dialoge: ' + (f.join(' | ') || 'keine'));
   console.log(`\n${k}/${n} ok`); await b.close(); })();

@@ -18,13 +18,13 @@ const pruef = (bed, text) => { if (!bed) throw new Error(text); };
   const page = await ctx.newPage();
   page.on('pageerror', e => fehlerKonsole.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error' && !/manifest|icon-|404|Failed to load resource|bad HTTP response/.test(m.text())) fehlerKonsole.push('console: ' + m.text()); });
-  page.on('dialog', d => d.accept());
+  page.on('dialog', d => { console.log('✘ BROWSER-DIALOG: ' + d.message()); d.accept(); });
   await page.addInitScript(() => { window.print = () => { window.__gedruckt = (window.__gedruckt || 0) + 1; }; });
 
   await page.goto(URL_APP); await page.evaluate(() => localStorage.clear()); await page.reload();
   const modalOffen = () => page.evaluate(() => document.getElementById('modal').classList.contains('offen'));
   const modalZu = async () => { if (await modalOffen()) await page.evaluate(() => modalSchliessen()); };
-  const jaFallsGefragt = async () => { const ja = page.locator('#modal.offen button', { hasText: 'Ja, überschreiben' }); if (await ja.count()) await ja.first().click(); };
+  const jaFallsGefragt = async () => { const ja = page.locator('#modal.offen button', { hasText: /^Ja, / }); if (await ja.count()) await ja.first().click(); };
 
   await schritt('Start ohne Daten', async () => { pruef(await page.locator('.planleiste').isVisible(), 'Planleiste fehlt'); return await page.locator('#status').textContent(); });
 
@@ -122,7 +122,7 @@ const pruef = (bed, text) => { if (!bed) throw new Error(text); };
     const vor = await page.locator('#planWahl option').count();
     await page.locator('button', { hasText: '⧉ Plan kopieren' }).click();
     const n1 = await page.locator('#planWahl option').count();
-    await page.locator('button', { hasText: '🗑 Plan löschen' }).click();
+    await page.locator('button', { hasText: '🗑 Plan löschen' }).click(); await jaFallsGefragt();
     const n2 = await page.locator('#planWahl option').count(); pruef(n1 === vor + 1 && n2 === vor, `${vor}/${n1}/${n2}`); return `${vor} → ${n1} → ${n2}`;
   });
 
@@ -140,7 +140,7 @@ const pruef = (bed, text) => { if (!bed) throw new Error(text); };
     await page.locator('label', { hasText: 'Alle Pläne laden' }).locator('input').setInputFiles(p); await page.waitForTimeout(300);
     const nach = await page.locator('#planWahl option').count(); pruef(nach === vor + j.plaene.length, `${vor}+${j.plaene.length}≠${nach}`);
     // wieder aufräumen
-    for (let i = 0; i < j.plaene.length; i++) { await page.selectOption('#planWahl', { index: nach - 1 - i }); await page.locator('button', { hasText: '🗑 Plan löschen' }).click(); }
+    for (let i = 0; i < j.plaene.length; i++) { await page.selectOption('#planWahl', { index: nach - 1 - i }); await page.locator('button', { hasText: '🗑 Plan löschen' }).click(); await jaFallsGefragt(); }
     return `${j.plaene.length} Pläne in Datei, geladen, wieder entfernt`;
   });
 

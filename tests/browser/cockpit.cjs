@@ -31,7 +31,7 @@ const unabhaengig = p => p.evaluate(() => {
   await p.locator('#modal.offen button', { hasText: 'Anlegen' }).click();
   ok(await p.evaluate(() => plaene.liste.length) === 4, '4 Pläne angelegt');
   // Cockpit öffnen → Autopilot läuft automatisch
-  const t0 = Date.now(); await p.locator('button', { hasText: 'Regionalleitung-Cockpit' }).first().click(); await p.waitForSelector('#cockpit.offen .cp-kpi');
+  const t0 = Date.now(); await p.locator('button', { hasText: 'Regionalleitungs-Cockpit' }).first().click(); await p.waitForSelector('#cockpit.offen .cp-kpi');
   const dauer = Date.now() - t0;
   const schritte = await p.locator('#cockpit .cp-schritt').allTextContents();
   ok(schritte.length === 4, 'Autopilot beim Öffnen (' + dauer + ' ms): ' + schritte.map(s => s.replace(/\s+/g, ' ').trim()).join(' | '));
@@ -102,7 +102,7 @@ const unabhaengig = p => p.evaluate(() => {
   await p.locator('#cockpit button', { hasText: 'Schließen' }).first().click(); ok(!(await p.locator('#cockpit.offen').count()), 'Cockpit schließt');
   await p.reload(); ok(await p.evaluate(() => plaene.liste.length) === 4 && await p.evaluate(() => cpLogLesen().length) >= 3, 'nach Neuladen: 4 Pläne, Protokoll ' + await p.evaluate(() => cpLogLesen().length) + ' Einträge');
   // Handy
-  await p.setViewportSize({ width: 390, height: 844 }); await p.locator('button', { hasText: 'Regionalleitung-Cockpit' }).first().click(); await p.waitForSelector('#cockpit.offen .cp-kpi');
+  await p.setViewportSize({ width: 390, height: 844 }); await p.locator('button', { hasText: 'Regionalleitungs-Cockpit' }).first().click(); await p.waitForSelector('#cockpit.offen .cp-kpi');
   const breit = await p.evaluate(() => [document.getElementById('cockpit').scrollWidth, document.getElementById('cockpit').clientWidth]);
   ok(breit[0] <= breit[1] + 1, 'Handy: keine Querverschiebung (' + breit.join('/') + ')');
   await p.screenshot({ path: OUT + 'cockpit-handy.png' });

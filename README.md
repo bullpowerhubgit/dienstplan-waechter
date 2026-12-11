@@ -29,7 +29,7 @@ Dienstplan-Prüfer für die Pflege: Schichten planen, gegen Arbeitszeitregeln pr
   - **Jahres-Urlaubsplaner, Auswertung (Monat/Jahr, CSV), Notizen und Übergaben je Dienst**
   - **Mitarbeiter-Details:** Personalnummer, Stundenlohn, Geburtsdatum, Mutterschutz, Kontakt, Verfügbarkeit je Wochentag
   - **App-Sperre:** PIN mit automatischer Sperre nach Inaktivität (Sichtschutz, PIN nur als Hash gespeichert)
-- **🗺️ Regionalleitung-Cockpit:** alle Pläne und Mitarbeiter auf einen Blick: Besetzungsgrad, offene Dienste, Gesetzesverstöße, Über- und Minusstunden, Urlaub (8 h je Tag), Krankenquote, Freigabestand. Dazu eine Besetzungs-Heatmap je Tag und Plan und eine priorisierte Aufgabenliste mit Ein-Klick-Aktionen.
+- **🗺️ Regionalleitungs-Cockpit:** alle Pläne und Mitarbeiter auf einen Blick: Besetzungsgrad, offene Dienste, Gesetzesverstöße, Über- und Minusstunden, Urlaub (8 h je Tag), Krankenquote, Freigabestand. Dazu eine Besetzungs-Heatmap je Tag und Plan und eine priorisierte Aufgabenliste mit Ein-Klick-Aktionen.
   - **Autopilot:** besetzt leere Pflichtdienste, schließt Lücken mit Personal aus anderen Plänen (Personalpool), gleicht Überstunden aus und legt fehlerfreie Pläne zur Freigabe vor. Er läuft nur regelkonform (ArbZG, auch die 60-h-Woche über alle Pläne), ändert keine Handeinträge und keine freigegebenen Pläne und sichert vorher automatisch.
   - **Krankmeldung und Urlaub über alle Pläne:** Vertretung wird automatisch gesucht. Urlaub lässt sich vorher prüfen, Urlaub während einer Krankheit wird zu Krank (§ 9 BUrlG).
   - **Weitere Funktionen:** nächsten Monat für alle planen, alle fehlerfreien Pläne freigeben, Personalkosten, Bericht als CSV und zum Drucken, eigenes Handbuch und Schritt-für-Schritt-Assistent.

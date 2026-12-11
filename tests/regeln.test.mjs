@@ -16,7 +16,7 @@ test('Qualifikation: fehlende Qualifikation wird gemeldet, Groß- und Kleinschre
   const e = engine({ team: [anna, { ...ben, qualifikationen: ['Examiniert'] }], plan: { a: tage('X', 3), b: tage('X', 3) } });
   const v = e.call('pruefeQualifikation');
   assert.deepEqual(kurz(v), ['GESETZ:Anna']);
-  assert.match(v[0].text, /erfordert Qualifikation „examiniert" — fehlt/);
+  assert.match(v[0].text, /erfordert Qualifikation „examiniert“ — fehlt/);
 });
 
 test('Soll-Stunden: Abweichung über der Toleranz wird gemeldet, nur der gewählte Monat zählt', () => {

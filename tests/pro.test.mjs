@@ -87,10 +87,10 @@ test('§ 11 ArbZG: mehr als (Sonntage im Jahr − 15) gearbeitete Sonntage werde
 test('Verfügbarkeit: Dienst an einem nicht verfügbaren Tag ist eine Fairness-Meldung und sperrt die Vertretung', () => {
   const e = engine({ team: [p('a', 'Anna', { verf: { 3: 'nein', 4: 'nacht' } }), p('b', 'Ben')], plan: { a: { [tag(11)]: 'F', [tag(12)]: 'N' } } });
   const v = von(e.call('pruefeProAlles'), 'Anna');
-  assert.deepEqual(v, ['FAIRNESS laut Verfügbarkeit Mittwochs nicht verfügbar.']);
+  assert.deepEqual(v, ['FAIRNESS laut Verfügbarkeit mittwochs nicht verfügbar.']);
   const r = e.call('werKannEinspringen', tag(18), 'F', false);       // 18.11. = Mittwoch
   assert.deepEqual(r.geeignet.map((g) => g.name), ['Ben']);
-  assert.ok(r.abgelehnt.some((x) => x.startsWith('⛔ Anna: laut Verfügbarkeit Mittwochs')));
+  assert.ok(r.abgelehnt.some((x) => x.startsWith('⛔ Anna: laut Verfügbarkeit mittwochs')));
   assert.equal(e.call('proSperrGrund', e.state().team[0], tag(19), 'F'), 'Donnerstags nur für Nachtdienste verfügbar.');
   assert.equal(e.call('proSperrGrund', e.state().team[0], tag(19), 'N'), '');
 });

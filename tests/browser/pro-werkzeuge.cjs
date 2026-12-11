@@ -41,7 +41,7 @@ async function neu(b, liz) {
     ok(await p.locator('#werkzeuge .pro-kacheln button').count() === 11, 'Werkzeuge-Bereich mit 11 Kacheln');
 
     /* ---- 2. Cockpit ohne Lizenz = Vorschau mit echten Daten, Knöpfe ohne Funktion ---- */
-    await p.locator('button', { hasText: 'Regionalleitung-Cockpit' }).first().click();
+    await p.locator('button', { hasText: 'Regionalleitungs-Cockpit' }).first().click();
     await p.waitForSelector('#cockpit.offen .cp-kpi');
     ok(await p.locator('#cockpit.cp-vorschau').count() === 1 && await p.locator('#cockpit .cp-vorschau-band').count() === 1, 'Cockpit ohne Lizenz: Vorschau mit Banner');
     ok(await p.evaluate(() => __cp.demo) === false, 'Vorschau zeigt echte Daten (Team vorhanden)');
@@ -56,7 +56,7 @@ async function neu(b, liz) {
       await btn.click({ force: true }); await p.waitForTimeout(80); if (await modal(p).locator('h3', { hasText: 'Vorschau' }).count()) { geblockt++; await p.evaluate(() => modalSchliessen()); } }
     ok(geblockt >= 3 && await dienste(p) === vor, 'Vorschau: ' + geblockt + ' gesperrte Knöpfe getestet, Plan unverändert');
     await p.locator('#cockpit button', { hasText: '📖 Handbuch' }).first().click();
-    ok(await modal(p).locator('h3', { hasText: 'Handbuch: Regionalleitung-Cockpit' }).count() === 1, 'Cockpit-Handbuch öffnet (auch in der Vorschau)');
+    ok(await modal(p).locator('h3', { hasText: 'Handbuch: Regionalleitungs-Cockpit' }).count() === 1, 'Cockpit-Handbuch öffnet (auch in der Vorschau)');
     await mBtn(p, 'Schließen').click();
     await p.locator('#cockpit button', { hasText: '🧭 Assistent' }).first().click();
     ok(await modal(p).locator('.pro-schritte li').count() === 8, 'Cockpit-Assistent mit 8 Schritten');
@@ -70,7 +70,7 @@ async function neu(b, liz) {
 
   /* ---- 3. Ohne Lizenz und ohne Team: Vorschau mit Beispieldaten ---- */
   { const { c, p, f } = await neu(b, false);
-    await p.locator('button', { hasText: 'Regionalleitung-Cockpit' }).first().click(); await p.waitForSelector('#cockpit.offen .cp-kpi');
+    await p.locator('button', { hasText: 'Regionalleitungs-Cockpit' }).first().click(); await p.waitForSelector('#cockpit.offen .cp-kpi');
     ok(await p.evaluate(() => __cp.demo) === true && (await p.locator('#cockpit .cp-vorschau-band').textContent()).includes('Beispieldaten'), 'Leere App: Vorschau mit Beispieldaten');
     ok(await p.evaluate(() => state.team.filter(m => m.name).length) === 0, 'Beispieldaten werden nicht gespeichert');
     await p.screenshot({ path: OUT + 'v4-cockpit-demo.png' });
@@ -78,7 +78,7 @@ async function neu(b, liz) {
 
   /* ---- 4. Mit Lizenz, ohne Team: Autopilot → Schnellstart → Plan ---- */
   { const { c, p, f } = await neu(b, true);
-    await p.locator('button', { hasText: 'Regionalleitung-Cockpit' }).first().click(); await p.waitForSelector('#cockpit.offen .cp-kpi');
+    await p.locator('button', { hasText: 'Regionalleitungs-Cockpit' }).first().click(); await p.waitForSelector('#cockpit.offen .cp-kpi');
     ok(await p.locator('#cockpit.cp-vorschau').count() === 0, 'Mit Lizenz: keine Vorschau');
     await p.locator('#cockpit .cp-auto').first().click(); await p.waitForTimeout(200);
     ok(await modal(p).locator('h3', { hasText: 'Schnellstart' }).count() === 1, 'Autopilot ohne Team öffnet den Schnellstart');

@@ -1,7 +1,7 @@
 /* Dienstplan-Wächter Service Worker
    HTML wird IMMER frisch aus dem Netz geladen (nie veraltet); ohne Netz kommt der
    zuletzt geladene Stand der jeweiligen Seite. Bilder/Manifest werden gecacht (schnell + offline). */
-const CACHE = 'dw-2026-12-11-V4-1';
+const CACHE = 'dw-2026-12-11-V4-1b';
 const CORE = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
