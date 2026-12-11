@@ -6,9 +6,13 @@
   "type": "module",
   "scripts": {
     "test": "node --test \"tests/*.test.mjs\"",
-    "check": "python3 .github/scripts/check_pages.py"
+    "check": "python3 .github/scripts/check_pages.py",
+    "test:browser": "sh tests/browser/alle.sh"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
   }
 }

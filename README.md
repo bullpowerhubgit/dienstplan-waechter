@@ -59,7 +59,8 @@ sw.js                  Service Worker für den Offline-Betrieb
 manifest.webmanifest   Web-App-Manifest
 icon-*.png             App-Symbole
 Dienstplan-Waechter.html   Weiterleitung von der früheren Adresse auf die App
-tests/                 Tests der Prüflogik (Ruhezeit, Regeln, Einspringer, Feiertage, Pro-Funktionen)
+tests/                 Unit-Tests der Prüflogik und Lizenz; tests/browser/ = Browser-Tests (Playwright)
+tools/lizenz-signieren.mjs   stellt signierte Lizenzen aus (privater Schlüssel liegt NICHT im Repo)
 .github/               automatische Prüfung
 ```
 
@@ -76,28 +77,36 @@ Danach <http://localhost:8000> öffnen. Ein lokaler Webserver ist nötig, weil S
 ## Tests
 
 ```bash
-npm test
+npm test                 # Unit-Tests (Node 20+, ohne Abhängigkeiten)
+npm install && npx playwright install chromium
+python3 -m http.server 8792 --bind 127.0.0.1 &
+npm run test:browser     # Browser-Tests gegen http://127.0.0.1:8792/index.html
 ```
 
-53 Tests für die Prüflogik, ohne Abhängigkeiten (eingebauter Test-Runner von Node 20+). Die Tests laden die Engine unverändert aus `index.html` und prüfen damit genau den Code, der im Browser läuft:
+**Unit-Tests (63):** Die Tests laden die Engine unverändert aus `index.html` und prüfen damit genau den Code, der im Browser läuft:
 
 - **Ruhezeit nach § 5 ArbZG:** Spät auf Früh, Nachtdienst über Mitternacht, Monatswechsel, genau 11 Stunden, Pflege-Ausnahme mit und ohne Ausgleich
 - **Weitere Regeln:** Urlaub und Wunschfrei, Qualifikation, Soll-Stunden und Minijob-Deckel, Nacht-Fairness, Höchstarbeitszeit, Dienste und Nächte in Folge, Mindestbesetzung, Urlaubskonto
 - **Einspringer-Finder:** Ablehnung mit Begründung, Ruhezeit vor und nach dem Einsatz, Reihenfolge der Vorschläge, Plan bleibt bei der Probe unverändert
 - **Feiertage 2026:** bewegliche und länderspezifische Tage
 - **Pro-Funktionen:** Zuschläge nach § 3b EStG, Ist-Zeiten und Pausen, Mutterschutz, Jugendarbeitsschutz, 15 freie Sonntage, Verfügbarkeit, Schichttausch ohne neuen Verstoß, Schichtmuster
+- **Lizenz:** gültige Signatur, manipulierte Firma/Ablaufdatum, fremder Schlüssel, abgelaufen, gesperrt, kaputte und abgeschnittene Codes
 
-Zusätzlich prüft ein Skript HTML-Struktur, lokale Verweise und Skript-Syntax:
+**Browser-Tests (`tests/browser/`):** Grundfunktionen, Cockpit und Cockpit-Vorschau, Einrichtungs-Assistent, Lizenz, XSS (Schadcode in Namen aus Sicherungsdateien, mit Gegenprobe), App-Sperre, Plan-Vorschläge, Pro-Werkzeuge, 60-h-Woche, mehrere Pläne, Sprachen, Handy-Ansicht. Die Tests tauschen beim Laden nur im Test den öffentlichen Lizenzschlüssel gegen einen Test-Schlüssel aus; der echte private Schlüssel wird dafür nicht gebraucht.
 
-```bash
-npm run check
-```
+`npm run check` prüft HTML-Struktur, lokale Verweise und Skript-Syntax. Der Workflow „Prüfung“ (GitHub Actions) führt alles bei jedem Push aus.
 
-Benötigt Python 3.9+ und Node.js. Beides lässt sich als Workflow „Prüfung" über GitHub Actions starten.
+## Lizenz und Sicherheit
+
+- **Lizenz:** Ed25519-signiert. Die Lizenz enthält Firma, Ablaufdatum, Plan und eine ID und wird offline ausgestellt (`node tools/lizenz-signieren.mjs "Firma GmbH" 2027-12-31`). Die App enthält nur den öffentlichen Schlüssel und prüft bei jedem Start neu; gespeichert wird nur der Lizenz-Code. Sperren über `LIZ_GESPERRT` (wirkt mit dem nächsten Update), sonst über das Ablaufdatum. Ältere Formel-Schlüssel (`DPW-…`) gelten nur noch bis `LIZ_ALT_BIS`.
+- **Grenze:** Die Signatur verhindert selbst erzeugte Schlüssel. Wer den Programmcode selbst verändert, kann die Prüfung entfernen – das lässt sich bei einer reinen Browser-App nicht verhindern.
+- **App-Sperre (PIN):** Sichtschutz, keine Verschlüsselung. PBKDF2 (SHA-256, 200.000 Runden, Salt), Wartezeit nach 3 Fehlversuchen.
+- **Ausgaben:** Namen und Texte werden vor der Anzeige maskiert (`esc()`), geprüft mit dem XSS-Browser-Test.
+- **Prüfungen:** Planungshilfe, keine Rechtsberatung. Tarifverträge und Dienstvereinbarungen können abweichen.
 
 ## Datenschutz
 
-Plan-Daten (Namen, Dienste, Wünsche) bleiben im Browser des Geräts und werden nicht übertragen. Zur Reichweitenmessung zählt [GoatCounter](https://www.goatcounter.com/) ohne Cookies Seitenaufrufe und einzelne Klicks wie „Prüfen" oder „Drucken". Schriften liegen lokal im Repo, es gibt keine Verbindung zu Google Fonts. Einzelheiten stehen in den [Datenschutzhinweisen](https://bullpowerhubgit.github.io/dienstplan-waechter/datenschutz.html).
+Plan-Daten (Namen, Dienste, Wünsche) bleiben im Browser des Geräts und werden nicht übertragen. Safari auf iPhone/iPad kann die Daten löschen, wenn die Seite 7 Tage nicht geöffnet wird (nicht bei „Zum Home-Bildschirm“); die App erinnert deshalb an die Sicherungsdatei. Zur Reichweitenmessung zählt [GoatCounter](https://www.goatcounter.com/) ohne Cookies Seitenaufrufe (dabei wird die IP-Adresse an GoatCounter übermittelt) und einzelne Klicks wie „Prüfen" oder „Drucken". Schriften liegen lokal im Repo, es gibt keine Verbindung zu Google Fonts. Einzelheiten stehen in den [Datenschutzhinweisen](https://bullpowerhubgit.github.io/dienstplan-waechter/datenschutz.html).
 
 ## Kontakt
 

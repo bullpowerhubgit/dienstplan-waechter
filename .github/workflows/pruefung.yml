@@ -1,8 +1,10 @@
 name: Prüfung
 
-# Start von Hand über den Reiter „Actions". Für die automatische Prüfung bei jedem
-# Push die beiden Zeilen darunter um  push:  und  pull_request:  ergänzen.
+# Läuft bei jedem Push und Pull Request sowie von Hand (Reiter „Actions“).
+# Öffentliches Repo → GitHub Actions kostenlos.
 on:
+  push:
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -10,8 +12,9 @@ permissions:
 
 jobs:
   seiten:
-    name: HTML und Skripte
+    name: HTML, Prüflogik und Browser
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,5 +25,14 @@ jobs:
           node-version: "22"
       - name: Seiten prüfen
         run: python3 .github/scripts/check_pages.py
-      - name: Prüflogik testen
+      - name: Prüflogik testen (Unit-Tests)
         run: npm test
+      - name: Playwright installieren
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Browser-Tests gegen lokalen Server
+        run: |
+          python3 -m http.server 8792 --bind 127.0.0.1 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:8792/index.html >/dev/null && break; sleep 0.5; done
+          sh tests/browser/alle.sh http://127.0.0.1:8792/index.html

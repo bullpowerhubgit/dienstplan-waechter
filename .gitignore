@@ -1,10 +1,5 @@
-# Betriebssystem / Editor
-.DS_Store
-Thumbs.db
-.idea/
-.vscode/
-
-# Lokale Hilfsdateien
+*.pem
+private*
+lizenzen.csv
 node_modules/
-__pycache__/
-*.log
+test-results/

@@ -1,0 +1,33 @@
+// Prüft die Cockpit-Vorschau: ohne Lizenz sichtbar, Knöpfe ohne Funktion; nach Freischalten aus der Vorschau voll nutzbar
+const { chromium } = require(process.env.PW || 'playwright');
+const { lizToken, testSchluessel } = require('./liz-helfer.cjs');
+const U = process.argv[2] || 'http://127.0.0.1:8792/index.html';
+(async () => { const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}); const p = await b.newPage({ viewport: { width: 1300, height: 900 } }); await testSchluessel(p); const f = []; p.on('pageerror', e => f.push(e.message));
+  let n = 0, nOk = 0; const ok = (c, m) => { n++; if (c) nOk++; console.log((c ? '✔ ' : '✘ ') + m); };
+  await p.goto(U); await p.evaluate(() => localStorage.clear()); await p.reload();
+  ok((await p.textContent('#cpSchloss')).includes('🔒'), 'Ohne Lizenz: Schloss am Cockpit-Knopf');
+  await p.click('button.cp-auto'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => !!document.querySelector('#cockpit.offen.cp-vorschau')), 'Ohne Lizenz: Cockpit öffnet als Vorschau');
+  ok(!(await p.isVisible('#modal.offen')), 'Kein Sperrfenster vor dem Cockpit');
+  await p.click('#cockpit .cp-auto'); await p.waitForTimeout(200);
+  ok(await p.isVisible('#modal.offen') && (await p.textContent('#modal')).includes('lizenzierten Version'), 'Knopf in der Vorschau → Hinweis auf Lizenz');
+  await p.evaluate(() => { modalSchliessen(); cpSchliessen(); mehrerePlaeneOeffnen(); }); ok(await p.isVisible('#mpZeilen'), 'Mehrere Pläne ohne Lizenz nutzbar');
+  await p.evaluate(() => modalSchliessen());
+  await p.click('button.cp-auto'); await p.waitForTimeout(200); await p.click('#cockpit .cp-vorschau-band button.primary');
+  await p.click('#modal.offen >> text=Lizenzschlüssel eingeben');
+  await p.fill('#lizF', 'Pflege Nord'); await p.fill('#lizK', 'DPW-00000-00000'); await p.click('#modal.offen >> text=Freischalten');
+  ok((await p.textContent('#lizMsg')).includes('passt nicht'), 'Falscher Schlüssel abgelehnt');
+  await p.fill('#lizK', lizToken('Pflege Nord')); await p.click('#modal.offen >> text=Freischalten'); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => !!document.querySelector('#cockpit.offen') && !document.querySelector('#cockpit.cp-vorschau') && !__cp.vorschau), 'Nach Freischalten: Cockpit voll nutzbar (keine Vorschau)');
+  ok((await p.textContent('#cpSchloss')) === '', 'Schloss verschwindet');
+  await p.click('#cockpit .cp-auto'); await p.waitForTimeout(400);
+  ok(await p.locator('#modal.offen h3', { hasText: 'Schnellstart' }).count() === 1, 'Autopilot freigeschaltet: ohne Team öffnet der Schnellstart');
+  await p.evaluate(() => { modalSchliessen(); cpSchliessen(); }); await p.reload(); await p.waitForTimeout(300);
+  await p.click('button.cp-auto'); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => !!document.querySelector('#cockpit.offen') && !__cp.vorschau), 'Nach Neuladen weiter freigeschaltet');
+  await p.evaluate(() => { cpSchliessen(); lizEntfernen(); });
+  for (const sp of ['en', 'hu', 'uk']) { await p.selectOption('#sprachWahl', sp); await p.click('button.cp-auto'); await p.waitForTimeout(300); await p.click('#cockpit .cp-auto'); await p.waitForTimeout(200);
+    const t = (await p.textContent('#modal')) + (await p.textContent('#cockpit .cp-vorschau-band'));
+    ok(!/lizenzierten|Vorschau|Weiter ansehen|Freischalten|Knöpfe ohne Funktion/.test(t), 'Vorschau-Hinweis übersetzt (' + sp + '): ' + t.replace(/\s+/g, ' ').slice(0, 80));
+    await p.evaluate(() => { modalSchliessen(); cpSchliessen(); }); }
+  ok(!f.length, 'Seitenfehler: ' + (f.join(' | ') || 'keine')); console.log(`\n${nOk}/${n} ok`); await b.close(); })();

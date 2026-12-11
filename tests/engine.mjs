@@ -35,7 +35,7 @@ export const tag = (d, monat = 11, jahr = 2026) => `${jahr}-${String(monat).padS
  * team: [{ id, name, ...}], plan: { id: { '2026-11-01': 'F' } }
  */
 export function engine({ team = [], plan = {}, schichtarten = SCHICHTEN, einstellungen = {}, monat = [2026, 11], min_ruhe_h = 11, bundesland = 'BY' } = {}) {
-  const ctx = vm.createContext({ console, crypto: globalThis.crypto });
+  const ctx = vm.createContext({ console, crypto: globalThis.crypto, atob, TextDecoder });
   vm.runInContext(engineQuelle(), ctx, { filename: 'index.html (Engine)' });
 
   ctx.__init = { team, plan, schichtarten, einstellungen, monat, min_ruhe_h, bundesland };
@@ -57,7 +57,9 @@ export function engine({ team = [], plan = {}, schichtarten = SCHICHTEN, einstel
   const state = () => JSON.parse(vm.runInContext('JSON.stringify(state)', ctx));
   /** Führt einen Code-Block in der Engine aus (z. B. Zustand setzen) und gibt sein Ergebnis zurück. */
   const run = (code) => JSON.parse(vm.runInContext(`JSON.stringify((() => { ${code} })() ?? null)`, ctx));
-  return { call, state, run };
+  /** Liefert eine Engine-Funktion direkt (z. B. für async-Funktionen). */
+  const fn = (name) => vm.runInContext(name, ctx);
+  return { call, state, run, fn };
 }
 
 /** Kurzform: nur Schwere und Mitarbeiter je Meldung. */
