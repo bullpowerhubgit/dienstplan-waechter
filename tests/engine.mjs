@@ -55,7 +55,9 @@ export function engine({ team = [], plan = {}, schichtarten = SCHICHTEN, einstel
     return JSON.parse(out);
   };
   const state = () => JSON.parse(vm.runInContext('JSON.stringify(state)', ctx));
-  return { call, state };
+  /** Führt einen Code-Block in der Engine aus (z. B. Zustand setzen) und gibt sein Ergebnis zurück. */
+  const run = (code) => JSON.parse(vm.runInContext(`JSON.stringify((() => { ${code} })() ?? null)`, ctx));
+  return { call, state, run };
 }
 
 /** Kurzform: nur Schwere und Mitarbeiter je Meldung. */
