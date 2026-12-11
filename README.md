@@ -18,7 +18,11 @@ Dienstplan-Prüfer für die Pflege: Schichten planen, gegen Arbeitszeitregeln pr
 - **Stunden- und Urlaubskonto:** Soll/Ist, Übertrag, Resturlaub; jeder Urlaubstag zählt 8 h aufs Ist
 - **Feiertage** je Bundesland, 19 vordefinierte Pflege-Dienstarten, optionale Planung je Patient (1:1-Versorgung)
 - **Ausgabe:** Druckansicht im Querformat, CSV-Export, Sicherungsdatei zum Speichern und Laden
-- **Sprachen:** Deutsch, Serbisch, Ungarisch
+- **🗺️ Regionalleitung-Cockpit:** alle Pläne und Mitarbeiter auf einen Blick: Besetzungsgrad, offene Dienste, Gesetzesverstöße, Über- und Minusstunden, Urlaub (8 h je Tag), Krankenquote, Freigabestand. Dazu eine Besetzungs-Heatmap je Tag und Plan und eine priorisierte Aufgabenliste mit Ein-Klick-Aktionen.
+  - **Autopilot:** besetzt leere Pflichtdienste, schließt Lücken mit Personal aus anderen Plänen (Personalpool), gleicht Überstunden aus und legt fehlerfreie Pläne zur Freigabe vor. Er läuft nur regelkonform (ArbZG, auch die 60-h-Woche über alle Pläne), ändert keine Handeinträge und keine freigegebenen Pläne und sichert vorher automatisch.
+  - **Krankmeldung und Urlaub über alle Pläne:** Vertretung wird automatisch gesucht. Urlaub lässt sich vorher prüfen, Urlaub während einer Krankheit wird zu Krank (§ 9 BUrlG).
+  - **Weitere Funktionen:** nächsten Monat für alle planen, alle fehlerfreien Pläne freigeben, Bericht als CSV und zum Drucken.
+- **Sprachen:** Deutsch, Serbisch, Kroatisch, Ungarisch, Rumänisch, Ukrainisch
 - **Installierbar** als Web-App (PWA), auch offline nutzbar
 
 ## Technik
