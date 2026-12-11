@@ -1057,7 +1057,7 @@ function aufbauen(){
 function lizCode(firma,key){ const b=btoa(unescape(encodeURIComponent(String(firma).trim()+'~'+String(key).trim()))); return b.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function lizAusText(t){
   t=String(t||'').trim(); if(!t) return null;
-  const m=t.match(/lizenz=([^&\s]*)/); if(m) t=m[1];
+  const m=t.match(/(?:lizenz|[#?&]l)=([^&\s]*)/); if(m) t=m[1];
   let roh=t; try{ roh=decodeURIComponent(t.replace(/\+/g,' ')); }catch(e){}
   if(roh.includes('~')){ const i=roh.lastIndexOf('~'); return {firma:roh.slice(0,i).trim(), key:roh.slice(i+1).trim()}; }
   if(/^[A-Za-z0-9_-]{8,}$/.test(t)){ try{ const b=t.replace(/-/g,'+').replace(/_/g,'/'); const d=decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4))));
@@ -1065,7 +1065,7 @@ function lizAusText(t){
   return {firma:roh.trim(), key:''};
 }
 function lizAusLink(){
-  const m=String(location.hash||'').match(/^#lizenz=(.*)$/); if(!m) return;
+  const m=String(location.hash||'').match(/^#(?:lizenz|l)=(.*)$/); if(!m) return;   // kurz: #l=Firma~Schlüssel
   const r=lizAusText(m[1]);
   try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
   if(r && lizPruefe(r.firma,r.key)){ try{ localStorage.setItem(LIZKEY, JSON.stringify({firma:r.firma, schluessel:r.key})); }catch(e){} window.__lizLinkMeldung="✅ Vollversion freigeschaltet für "+r.firma+" (Freischalt-Link)."; }
@@ -1481,7 +1481,7 @@ function lizEingabe(){
 function lizSpeichern(){zaehle('lizenz-eingegeben');
   let firma=document.getElementById('lizF').value.trim();
   let key=document.getElementById('lizK').value.trim();
-  if(/lizenz=|~/.test(key) || (!firma && /^[A-Za-z0-9_-]{16,}$/.test(key))){ const r=lizAusText(key); if(r && r.key){ firma=r.firma; key=r.key; document.getElementById('lizF').value=firma; } }   // ganzer Freischalt-Link oder -Code eingefügt
+  if(/lizenz=|#l=|~/.test(key) || (!firma && /^[A-Za-z0-9_-]{16,}$/.test(key))){ const r=lizAusText(key); if(r && r.key){ firma=r.firma; key=r.key; document.getElementById('lizF').value=firma; } }   // ganzer Freischalt-Link oder -Code eingefügt
   const msg=document.getElementById('lizMsg');
   if(!firma || !key){ if(msg){msg.textContent="Bitte Firma und Schlüssel eingeben – oder den ganzen Freischalt-Link ins Feld „Lizenzschlüssel“ einfügen.";msg.style.color="#ffb4a4";} return; }
   if(!lizPruefe(firma,key)){ if(msg){msg.textContent="❌ Schlüssel passt nicht zu diesem Namen. Der Name muss genau so geschrieben sein wie beim Schlüssel (Groß-/Kleinschreibung egal).";msg.style.color="#ffb4a4";} return; }
