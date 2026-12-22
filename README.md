@@ -45,7 +45,7 @@ Dienstplan-Prüfer für die Pflege: Schichten planen, gegen Arbeitszeitregeln pr
 | Datenhaltung | `localStorage` im Browser des Nutzers |
 | Offline | Service Worker (`sw.js`) und Web-App-Manifest |
 | Hosting | GitHub Pages |
-| Qualitätssicherung | 53 automatische Tests der Prüflogik, dazu ein Prüfskript für HTML-Struktur, Verweise und Skript-Syntax |
+| Qualitätssicherung | 63 automatische Tests der Prüflogik, dazu ein Prüfskript für HTML-Struktur, Verweise und Skript-Syntax |
 
 ## Aufbau
 
